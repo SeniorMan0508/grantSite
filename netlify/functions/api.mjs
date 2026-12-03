@@ -167,7 +167,10 @@ async function sbFetch(pathAndQuery, options = {}) {
     data = text;
   }
   if (!res.ok) {
-    const msg = (data && (data.message || data.error || data.hint)) || `Database error (${res.status})`;
+    const msg =
+      (data && typeof data === "object" && (data.message || data.error || data.hint)) ||
+      (typeof data === "string" && data) ||
+      `Database error (${res.status})`;
     const err = new Error(msg);
     err.status = res.status;
     err.code = data && data.code;
@@ -182,7 +185,7 @@ async function sbFetch(pathAndQuery, options = {}) {
 async function countByStatus(statusFilter) {
   const filter = statusFilter ? `&status=eq.${encodeURIComponent(statusFilter)}` : "";
   const { totalCount } = await sbFetch(`applications?select=id${filter}&limit=1`, {
-    method: "HEAD",
+    method: "GET",
     headers: { Prefer: "count=exact" }
   });
   return totalCount;
