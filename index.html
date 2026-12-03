@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayomide Grant Initiative — Charitable Grant Assistance</title>
+  <meta name="description" content="An invitation to apply for charitable grant assistance supporting individuals, families, and community organisations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Program Notice Bar -->
+  <div class="notice-bar">
+    <div class="container notice-inner">
+      <span><strong>Cycle 2026-B:</strong> Charitable Grant Assistance Applications Open</span>
+      <span class="notice-deadline">
+        Submission window closes in <strong id="header-timer">47:59:59</strong>
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text" id="brand-name">Ayomide Grant Initiative</span>
+          <span class="brand-sub">Charitable Grant &amp; Community Support</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#mission">Mission</a>
+        <a href="#tracks">Grant Tracks</a>
+        <a href="#eligibility">Eligibility</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Applicant Login</a>
+        <a href="apply.html" class="btn btn-primary btn-sm">Apply for Grant</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#mission">Mission</a>
+        <a href="#tracks">Grant Tracks</a>
+        <a href="#eligibility">Eligibility</a>
+        <a href="#faq">FAQ</a>
+        <a href="login.html">Applicant Login</a>
+        <a href="apply.html">Apply for Grant</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section with Animated Backdrop -->
+    <section class="hero hero-has-bg" id="mission">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-bg.jpg" alt="" class="hero-bg-image" />
+        <!-- Optional: drop a generated hero-bg.mp4 into assets/ and uncomment below to use an MP4 video file -->
+        <!-- <video autoplay muted loop playsinline poster="assets/hero-bg.jpg" class="hero-bg-video"><source src="assets/hero-bg.mp4" type="video/mp4" /></video> -->
+        <canvas id="hero-ambient-canvas" class="hero-ambient-canvas"></canvas>
+        <div class="hero-bg-scrim"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>A MESSAGE OF HOPE, OPPORTUNITY &amp; COMMUNITY SUPPORT</span>
+          </div>
+
+          <h1 class="hero-title">
+            An Invitation to Apply for <span class="italic-accent">Charitable Grant</span> Assistance
+          </h1>
+
+          <p class="hero-lead">
+            We believe that everyone deserves an opportunity to build a better future, regardless of their financial circumstances.
+          </p>
+
+          <p class="hero-subtitle">
+            Our charitable grant initiative is dedicated to supporting eligible individuals, families and community organisations through financial assistance designed to create meaningful and lasting change.
+          </p>
+
+          <p class="hero-subtitle">
+            The programme seeks to identify individuals facing genuine financial challenges, as well as organisations working to improve lives, strengthen communities and provide opportunities for those in need.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="apply.html" class="btn btn-gold btn-lg">
+              Apply for Grant
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#tracks" class="btn btn-hero-ghost btn-lg">Explore Grant Tracks</a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="meta-stat">
+              <span class="meta-label">Applications Logged</span>
+              <span class="meta-value" id="entry-count">18</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-stat">
+              <span class="meta-label">Grant Distributor Officer</span>
+              <span class="meta-value" id="host-name">Ayomide</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-stat">
+              <span class="meta-label">Repayment Terms</span>
+              <span class="meta-value">Non-Repayable Grant</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grant Cycle Dossier Card -->
+        <div class="hero-visual">
+          <aside class="dossier-card" aria-label="Grant cycle overview">
+            <div class="dossier-head">
+              <div>
+                <span class="dossier-kicker">Programme Dossier • Ref #2026-B</span>
+                <h2 class="dossier-title">Grant Cycle Overview</h2>
+              </div>
+              <span class="pill-open">Accepting Entries</span>
+            </div>
+
+            <dl class="dossier-facts">
+              <div class="fact-row">
+                <dt>Eligible Beneficiaries</dt>
+                <dd>Individuals, Families &amp; Orgs</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Application Fee</dt>
+                <dd>None (100% Free)</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Assistance Type</dt>
+                <dd>Non-Repayable Financial Aid</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Disbursement</dt>
+                <dd>Direct Support Upon Approval</dd>
+              </div>
+            </dl>
+
+            <div class="memo-box" id="memo-box" tabindex="0" role="button" aria-label="Read next programme note">
+              <div class="memo-header">
+                <span>Programme Notes</span>
+                <span class="memo-action">Next note ↻</span>
+              </div>
+              <p class="memo-text" id="mystery-clue">
+                Click to view key guidance from the charitable grant review committee.
+              </p>
+            </div>
+
+            <div class="countdown-block">
+              <span class="countdown-label">Application Window Countdown</span>
+              <div class="countdown-grid" aria-label="Grant deadline countdown">
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-days">01</span>
+                  <span class="cd-label">Days</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-hours">23</span>
+                  <span class="cd-label">Hours</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-mins">59</span>
+                  <span class="cd-label">Mins</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-secs">59</span>
+                  <span class="cd-label">Secs</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grant Tracks Section -->
+    <section class="section section-bordered" id="tracks">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Funding Categories</span>
+          <h2 class="section-title">Charitable grant support tracks</h2>
+          <p class="section-desc">Applicants may select the category that best reflects their current needs or community initiative. All grants are non-repayable.</p>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-card track-featured">
+            <div class="track-top">
+              <span class="track-code">Track 01 • Relief</span>
+              <span class="track-quota">Individuals &amp; Families</span>
+            </div>
+            <h3>Individual &amp; Family Relief Grant</h3>
+            <p class="track-summary">Direct financial assistance for individuals and households facing genuine financial challenges and working toward stability.</p>
+            <ul class="track-items">
+              <li>Essential living &amp; household support</li>
+              <li>Zero repayment or debt obligation</li>
+              <li>Confidential, respectful review</li>
+            </ul>
+            <div class="track-foot">
+              <span>Status: <strong>Open</strong></span>
+              <a href="apply.html?track=1" class="track-link">Select Track →</a>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div class="track-top">
+              <span class="track-code">Track 02 • Opportunity</span>
+              <span class="track-quota">Emerging Builders</span>
+            </div>
+            <h3>Opportunity &amp; Livelihood Grant</h3>
+            <p class="track-summary">Supporting individuals seeking practical tools, vocational resources, or seed assistance to build a stronger future.</p>
+            <ul class="track-items">
+              <li>Skill &amp; livelihood empowerment</li>
+              <li>Targeted micro-capital assistance</li>
+              <li>Long-term self-reliance focus</li>
+            </ul>
+            <div class="track-foot">
+              <span>Status: <strong>Open</strong></span>
+              <a href="apply.html?track=2" class="track-link">Select Track →</a>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div class="track-top">
+              <span class="track-code">Track 03 • Community</span>
+              <span class="track-quota">Organisations</span>
+            </div>
+            <h3>Community Organisation Grant</h3>
+            <p class="track-summary">Dedicated support for local organisations working to improve lives, strengthen communities, and expand opportunity.</p>
+            <ul class="track-items">
+              <li>Grassroots outreach &amp; impact aid</li>
+              <li>Community welfare initiatives</li>
+              <li>Direct programme support</li>
+            </ul>
+            <div class="track-foot">
+              <span>Status: <strong>Open</strong></span>
+              <a href="apply.html?track=3" class="track-link">Select Track →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who Can Apply & Why Apply -->
+    <section class="section section-alt" id="eligibility">
+      <div class="container eligibility-grid">
+        <div class="eligibility-card">
+          <span class="section-kicker">Eligibility</span>
+          <h2 class="section-title-sm">Who Can Apply?</h2>
+          <p class="muted-copy">Applications are welcome from eligible:</p>
+          <ul class="check-list">
+            <li>
+              <span>Individuals experiencing financial hardship.</span>
+            </li>
+            <li>
+              <span>Families requiring assistance with essential needs.</span>
+            </li>
+            <li>
+              <span>Small community-based charitable initiatives.</span>
+            </li>
+            <li>
+              <span>Nonprofit organisations working to improve people’s lives.</span>
+            </li>
+            <li>
+              <span>Individuals with meaningful projects that benefit their communities.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="terms-card">
+          <span class="section-kicker">Purpose &amp; Review</span>
+          <h2 class="section-title-sm">Why Apply?</h2>
+          <p class="why-copy">
+            This initiative aims to provide eligible applicants with an opportunity to access financial support, pursue meaningful goals and improve their circumstances.
+          </p>
+          <p class="why-copy">
+            Every application will be considered through a transparent review process based on eligibility, genuine need and available funding.
+          </p>
+
+          <table class="terms-table">
+            <tbody>
+              <tr>
+                <th scope="row">Grant Classification</th>
+                <td>Charitable Non-Repayable Assistance</td>
+              </tr>
+              <tr>
+                <th scope="row">Repayment Obligation</th>
+                <td>None — 100% Grant Funding</td>
+              </tr>
+              <tr>
+                <th scope="row">Application Fee</th>
+                <td>Free (No Processing Charges)</td>
+              </tr>
+              <tr>
+                <th scope="row">Selection Basis</th>
+                <td>Eligibility, Genuine Need &amp; Funding</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Apply -->
+    <section class="section section-bordered" id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Application Guidance</span>
+          <h2 class="section-title">How to Apply</h2>
+          <p class="section-desc">
+            Interested applicants are encouraged to complete the official application form and provide accurate information about their circumstances and intended use of the requested assistance.
+          </p>
+          <p class="section-desc section-desc-note">
+            There are no application fees, processing charges or payments required to receive an approved grant.
+          </p>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="timeline-step">
+            <span class="step-badge">Phase 01</span>
+            <h3>Complete Intake Form</h3>
+            <p>Submit your name or organisation, location, contact channel, and preferred grant category below.</p>
+          </div>
+          <div class="timeline-step">
+            <span class="step-badge">Phase 02</span>
+            <h3>Receive Reference ID</h3>
+            <p>The portal immediately generates a numbered Application Reference &amp; Official Confirmation Notice.</p>
+          </div>
+          <div class="timeline-step">
+            <span class="step-badge">Phase 03</span>
+            <h3>Review &amp; Disbursement</h3>
+            <p>Our review team evaluates submissions for genuine need and community impact, contacting recipients directly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registry & Status Lookup -->
+    <section class="section section-alt" id="status-portal">
+      <div class="container apply-grid">
+        <div class="apply-sidebar">
+          <span class="section-kicker">Grant Portal</span>
+          <h2 class="section-title">Track your application status</h2>
+          <p class="apply-copy">
+            Already submitted an application? Enter your Reference ID or email/phone number to check whether your application is Pending or Accepted. New applicants start with our interactive Q&amp;A guide before filling out the form.
+          </p>
+
+          <div class="status-lookup-card">
+            <div class="ledger-head">
+              <span>Check Application Status</span>
+              <span class="status-pill status-pending">Live Sync</span>
+            </div>
+            <form id="status-lookup-form" class="lookup-form">
+              <label for="lookup-query" class="sr-only">Reference ID or Email/Phone</label>
+              <input type="text" id="lookup-query" required />
+              <button type="submit" class="btn btn-outline btn-sm">Check</button>
+            </form>
+            <div id="lookup-result" class="lookup-result" hidden></div>
+          </div>
+        </div>
+
+        <div class="apply-panel portal-cta-panel">
+          <div class="ledger-card">
+            <div class="ledger-head">
+              <span>Recent Submissions</span>
+              <span class="live-pill">Live Registry</span>
+            </div>
+            <ul class="recent-list" id="recent-list"></ul>
+          </div>
+
+          <div class="start-apply-box">
+            <h3>Ready to apply for grant assistance?</h3>
+            <p class="muted-copy">
+              Review the 7 key programme questions and answers first, then proceed straight to the official application form.
+            </p>
+            <a href="apply.html" class="btn btn-primary btn-lg btn-full">Apply for Grant →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="section-kicker">Programme Guidelines</span>
+          <h2 class="section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Who is eligible to apply for charitable grant assistance?</summary>
+            <p>Eligible individuals and families experiencing genuine financial challenges, as well as community organisations working to improve lives and strengthen local communities, are welcome to apply.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do recipients ever need to repay this financial assistance?</summary>
+            <p>No. All grants awarded through this initiative are 100% non-repayable charitable assistance intended to create meaningful and lasting positive change.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is there any fee required to submit an application?</summary>
+            <p>Never. Applying for grant assistance is completely free—no registration, processing, or administrative fees are ever charged.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How will selected applicants be contacted?</summary>
+            <p>Following review, our programme team will reach out directly via the email address or phone number provided in your application.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- Closing Opportunity Callout -->
+    <section class="section closing-banner">
+      <div class="container">
+        <div class="closing-card">
+          <span class="closing-kicker">Our Commitment</span>
+          <h2>A Better Future Begins With Opportunity.</h2>
+          <p>
+            We believe that financial assistance should do more than provide temporary relief; it should create opportunities, restore hope and make a positive difference in people’s lives.
+          </p>
+          <p>
+            If you meet the eligibility requirements, we encourage you to learn more about the programme and submit an application.
+          </p>
+          <p class="closing-lead">Together, we can make meaningful change possible.</p>
+          <div class="closing-actions">
+            <a href="apply.html" class="btn btn-gold btn-lg">Apply for Grant →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong id="footer-brand">Ayomide Grant Initiative</strong> • Charitable Grant Assistance Programme • <span id="footer-year">2026</span></p>
+      <div class="footer-links">
+        <a href="login.html" class="back-top">Applicant Login</a>
+        <a href="admin.html" class="back-top">Admin Dashboard</a>
+        <a href="#top" class="back-top">Return to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

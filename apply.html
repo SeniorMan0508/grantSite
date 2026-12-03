@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Grant — Ayomide Grant Initiative</title>
+  <meta name="description" content="Programme guidance and official charitable grant application form for Ayomide Grant Initiative." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Program Notice Bar -->
+  <div class="notice-bar">
+    <div class="container notice-inner">
+      <span><strong>Cycle 2026-B:</strong> Charitable Grant Assistance Applications Open</span>
+      <span class="notice-deadline">
+        Submission window closes in <strong id="header-timer">47:59:59</strong>
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text" id="brand-name">Ayomide Grant Initiative</span>
+          <span class="brand-sub">Charitable Grant &amp; Community Support</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Applicant Login</a>
+        <a href="index.html" class="btn btn-outline btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="apply-page-main">
+    <div class="container">
+      <!-- 4-Step Stepper Progress -->
+      <div class="wizard-stepper" aria-label="Application progress">
+        <div class="wizard-step active" id="step-indicator-1">
+          <span class="wizard-step-num">1</span>
+          <span>Programme Q&amp;A</span>
+        </div>
+        <div class="wizard-step-line" aria-hidden="true"></div>
+        <div class="wizard-step" id="step-indicator-2">
+          <span class="wizard-step-num">2</span>
+          <span>Applicant Details</span>
+        </div>
+        <div class="wizard-step-line" aria-hidden="true"></div>
+        <div class="wizard-step" id="step-indicator-3">
+          <span class="wizard-step-num">3</span>
+          <span>Grant Questions</span>
+        </div>
+        <div class="wizard-step-line" aria-hidden="true"></div>
+        <div class="wizard-step" id="step-indicator-4">
+          <span class="wizard-step-num">4</span>
+          <span>Review &amp; Submit</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: Interactive Q&A Guide -->
+      <section id="qa-step" class="qa-step-wrap">
+        <div class="qa-header">
+          <span class="section-kicker">Step 1 • Before You Apply</span>
+          <h1 class="section-title">Grant Programme Questions &amp; Explanations</h1>
+          <p class="section-desc">
+            Click any question below to pop open its full explanation immediately. When you are ready, click <strong>Next</strong> at the bottom to proceed to the application questions.
+          </p>
+        </div>
+
+        <div class="qa-interactive-list" id="qa-list">
+          <div class="qa-card">
+            <button type="button" class="qa-trigger" aria-expanded="false">
+              <span class="qa-q-label">Q1. What is the purpose of this grant?</span>
+              <span class="qa-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="qa-answer-panel" hidden>
+              <span class="qa-answer-badge">Official Answer</span>
+              <p>
+                The programme aims to support eligible individuals, families and charitable organisations facing financial challenges or working on meaningful community projects.
+              </p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <button type="button" class="qa-trigger" aria-expanded="false">
+              <span class="qa-q-label">Q2. Who can apply?</span>
+              <span class="qa-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="qa-answer-panel" hidden>
+              <span class="qa-answer-badge">Official Answer</span>
+              <p>
+                Individuals aged 18 and above, registered charitable organisations and eligible community groups, subject to the programme's requirements.
+              </p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <button type="button" class="qa-trigger" aria-expanded="false">
+              <span class="qa-q-label">Q3. Is the grant free?</span>
+              <span class="qa-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="qa-answer-panel" hidden>
+              <span class="qa-answer-badge">Official Answer</span>
+              <p>
+                Yes. There are no application fees, processing fees or payments required to receive a grant.
+              </p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <button type="button" class="qa-trigger" aria-expanded="false">
+              <span class="qa-q-label">Q4. How much financial assistance can I receive?</span>
+              <span class="qa-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="qa-answer-panel" hidden>
+              <span class="qa-answer-badge">Official Answer</span>
+              <p>
+                Grant amounts depend on available funding, eligibility, the purpose of the application and the review process.
+              </p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <button type="button" class="qa-trigger" aria-expanded="false">
+              <span class="qa-q-label">Q5. How long does the application process take?</span>
+              <span class="qa-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="qa-answer-panel" hidden>
+              <span class="qa-answer-badge">Official Answer</span>
+              <p>
+                Applications are reviewed according to the programme's published review schedule. Applicants will be informed of the outcome through their chosen contact method.
+              </p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <button type="button" class="qa-trigger" aria-expanded="false">
+              <span class="qa-q-label">Q6. How will successful applicants receive their grants?</span>
+              <span class="qa-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="qa-answer-panel" hidden>
+              <span class="qa-answer-badge">Official Answer</span>
+              <p>
+                Approved grants are distributed through verified payment arrangements, following identity and eligibility checks.
+              </p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <button type="button" class="qa-trigger" aria-expanded="false">
+              <span class="qa-q-label">Q7. Can I apply more than once?</span>
+              <span class="qa-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="qa-answer-panel" hidden>
+              <span class="qa-answer-badge">Official Answer</span>
+              <p>
+                Repeat applications are subject to the programme's eligibility and funding policies.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-bottom-bar">
+          <a href="index.html" class="btn btn-outline btn-lg">← Back to Overview</a>
+          <button type="button" class="btn btn-primary btn-lg" id="next-to-form-btn">
+            Next: Continue to Application Questions →
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2 & 3: Application Questions Form + Final Confirmation -->
+      <section id="form-step" class="apply-grid" hidden>
+        <div class="apply-sidebar">
+          <button type="button" class="btn btn-outline btn-sm back-to-qa-btn" id="back-to-qa-btn">
+            ← Review Programme Q&amp;A (Step 1)
+          </button>
+          <span class="section-kicker" id="form-step-kicker">Step 2 • Applicant Questions</span>
+          <h1 class="section-title" id="form-step-heading">Grant Application Form</h1>
+          <p class="apply-copy">
+            All responses are saved securely to our programme database. Every submitted application starts as <strong>Pending</strong> until reviewed and accepted in the Admin Dashboard.
+          </p>
+
+          <div class="ledger-card">
+            <div class="ledger-head">
+              <span>Recent Submissions (<span id="entry-count">0</span> total)</span>
+              <span class="live-pill">Live Registry</span>
+            </div>
+            <ul class="recent-list" id="recent-list"></ul>
+          </div>
+
+          <div class="status-lookup-card">
+            <div class="ledger-head">
+              <span>Check Application Status</span>
+              <span class="status-pill status-pending">Live Sync</span>
+            </div>
+            <form id="status-lookup-form" class="lookup-form">
+              <label for="lookup-query" class="sr-only">Reference ID, Email, or Phone</label>
+              <input type="text" id="lookup-query" required />
+              <button type="submit" class="btn btn-outline btn-sm">Check</button>
+            </form>
+            <div id="lookup-result" class="lookup-result" hidden></div>
+          </div>
+        </div>
+
+        <div class="apply-panel">
+          <form id="grant-form" class="grant-form" novalidate>
+            <!-- STEP 2 FIELDS -->
+            <div id="step2-fields" class="form-step-pane">
+              <div class="form-header">
+                <h3>Step 2: Applicant Details &amp; Request</h3>
+                <span>Form ID: CG-2026</span>
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-name">Full legal name</label>
+                <input type="text" id="entrant-name" name="name" required autocomplete="name" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="entrant-country">Country of residence</label>
+                  <input type="text" id="entrant-country" name="country" required autocomplete="country-name" />
+                </div>
+                <div class="form-group">
+                  <label for="entrant-type">Type of applicant</label>
+                  <select id="entrant-type" name="applicantType" required>
+                    <option value="Individual">Individual</option>
+                    <option value="Family">Family</option>
+                    <option value="Small Community Initiative">Small Community Initiative</option>
+                    <option value="Nonprofit / Charitable Organisation">Nonprofit / Charitable Organisation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="entrant-email">Email address</label>
+                  <input type="email" id="entrant-email" name="email" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                  <label for="entrant-phone">Contact number (Phone)</label>
+                  <input type="tel" id="entrant-phone" name="phone" required autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="entrant-office-phone">Office phone number</label>
+                  <input type="tel" id="entrant-office-phone" name="officePhone" autocomplete="tel" />
+                </div>
+                <div class="form-group">
+                  <label for="entrant-home-phone">Home phone number</label>
+                  <input type="tel" id="entrant-home-phone" name="homePhone" autocomplete="tel" />
+                </div>
+              </div>
+
+              <div class="account-setup-box">
+                <span class="label-text">Create Applicant Portal Account (used to sign in &amp; check approval status)</span>
+                <div class="form-group">
+                  <label for="entrant-username">Username (at least 3 characters; letters, numbers, ., _, -)</label>
+                  <input type="text" id="entrant-username" name="username" required autocomplete="username" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="entrant-password">Password (at least 6 characters)</label>
+                    <input type="password" id="entrant-password" name="password" required autocomplete="new-password" />
+                  </div>
+                  <div class="form-group">
+                    <label for="entrant-password-confirm">Confirm password</label>
+                    <input type="password" id="entrant-password-confirm" name="passwordConfirm" required autocomplete="new-password" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="label-text">Purpose of grant</span>
+                <div class="vibe-options" role="radiogroup" aria-label="Purpose of grant">
+                  <label class="vibe-option">
+                    <input type="radio" name="vibe" value="Individual & Family Relief" checked />
+                    <span class="vibe-card">
+                      <span class="vibe-title">Individual &amp; Family</span>
+                      <span class="vibe-sub">Household relief &amp; stability</span>
+                    </span>
+                  </label>
+                  <label class="vibe-option">
+                    <input type="radio" name="vibe" value="Opportunity & Livelihood" />
+                    <span class="vibe-card">
+                      <span class="vibe-title">Opportunity Grant</span>
+                      <span class="vibe-sub">Skills &amp; livelihood aid</span>
+                    </span>
+                  </label>
+                  <label class="vibe-option">
+                    <input type="radio" name="vibe" value="Community Organisation" />
+                    <span class="vibe-card">
+                      <span class="vibe-title">Community Org</span>
+                      <span class="vibe-sub">Local impact &amp; outreach</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-amount">Amount requested</label>
+                <input type="text" id="entrant-amount" name="amountRequested" required />
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-note">Explanation of financial need</label>
+                <textarea id="entrant-note" name="note" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-support">Supporting project or community reference details (optional)</label>
+                <input type="text" id="entrant-support" name="supportingDetails" />
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-photo">Upload picture (Applicant or Project photo — optional, please do not upload government IDs)</label>
+                <input type="file" id="entrant-photo" name="photo" accept="image/png,image/jpeg,image/webp,image/gif" class="file-input" />
+                <div class="photo-preview-wrap" id="photo-preview-wrap" hidden>
+                  <img id="photo-preview-img" alt="Uploaded picture preview" />
+                  <div class="photo-preview-meta">
+                    <span id="photo-preview-name">photo.jpg</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="remove-photo-btn">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="checkbox-card">
+                <input type="checkbox" id="entrant-age" name="ageConfirmed" required />
+                <span><strong>Age confirmation (18+):</strong> I confirm that I am 18 years of age or older.</span>
+              </label>
+
+              <p class="form-error" id="step2-error" role="alert" hidden></p>
+
+              <button type="button" class="btn btn-primary btn-lg btn-full" id="next-to-step3-btn">
+                Next: Continue to Next Step →
+              </button>
+            </div>
+
+            <!-- STEP 3: Grant Assessment Questions -->
+            <div id="step3-fields" class="form-step-pane" hidden>
+              <div class="form-header">
+                <h3>Step 3: Grant Assessment Questions</h3>
+                <span>Question Set 2</span>
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-why">Why are you applying for this grant?</label>
+                <textarea id="entrant-why" name="whyApplying" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-improve">How will the funding improve your situation?</label>
+                <textarea id="entrant-improve" name="improveSituation" rows="3" required></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="entrant-estimated">What is the estimated amount required?</label>
+                  <input type="text" id="entrant-estimated" name="estimatedAmount" required />
+                </div>
+                <div class="form-group">
+                  <span class="label-text">Have you received charitable assistance before?</span>
+                  <div class="yesno-options" role="radiogroup" aria-label="Have you received charitable assistance before">
+                    <label class="vibe-option">
+                      <input type="radio" name="receivedAssistanceBefore" value="No" checked />
+                      <span class="vibe-card">
+                        <span class="vibe-title">No</span>
+                      </span>
+                    </label>
+                    <label class="vibe-option">
+                      <input type="radio" name="receivedAssistanceBefore" value="Yes" />
+                      <span class="vibe-card">
+                        <span class="vibe-title">Yes</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-supporting-doc">Kindly provide supporting documentation (Project proposal, cost quote, utility/school invoice, or recommendation letter — PDF or image; do not upload government IDs or SSNs)</label>
+                <input type="file" id="entrant-supporting-doc" name="supportingDoc" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif" class="file-input" />
+                <div class="doc-preview-bar" id="doc-preview-bar" hidden>
+                  <span id="doc-preview-name">document.pdf</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="remove-doc-btn">Remove</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="entrant-how-used">How will the money be used?</label>
+                <textarea id="entrant-how-used" name="howMoneyUsed" rows="3" required></textarea>
+              </div>
+
+              <p class="form-error" id="step3-error" role="alert" hidden></p>
+
+              <div class="step3-actions">
+                <button type="button" class="btn btn-outline btn-lg" id="back-to-step2-btn">← Back</button>
+                <button type="button" class="btn btn-primary btn-lg" id="next-to-step4-btn">
+                  Next: Review &amp; Submit →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 4: Final Review & Submit -->
+            <div id="step4-fields" class="form-step-pane" hidden>
+              <div class="form-header">
+                <h3>Step 4: Outcome Preference &amp; Final Review</h3>
+                <span>Final Step</span>
+              </div>
+
+              <div class="review-summary-box" id="review-summary-box"></div>
+
+              <div class="form-group">
+                <span class="label-text">How would you prefer to be notified of the outcome?</span>
+                <div class="vibe-options" role="radiogroup" aria-label="Preferred notification method">
+                  <label class="vibe-option">
+                    <input type="radio" name="preferredContact" value="Email" checked />
+                    <span class="vibe-card">
+                      <span class="vibe-title">Email Address</span>
+                      <span class="vibe-sub">Direct email notice</span>
+                    </span>
+                  </label>
+                  <label class="vibe-option">
+                    <input type="radio" name="preferredContact" value="Phone" />
+                    <span class="vibe-card">
+                      <span class="vibe-title">Contact Number</span>
+                      <span class="vibe-sub">Call or SMS update</span>
+                    </span>
+                  </label>
+                  <label class="vibe-option">
+                    <input type="radio" name="preferredContact" value="Email or Phone" />
+                    <span class="vibe-card">
+                      <span class="vibe-title">Either Method</span>
+                      <span class="vibe-sub">Email or phone</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="checkbox-card">
+                <input type="checkbox" id="confirm-declaration" required />
+                <span>I confirm that all answers provided above are accurate and understand my application will be marked <strong>Pending</strong> until reviewed by the Grant Distributor Officer.</span>
+              </label>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <div class="step3-actions">
+                <button type="button" class="btn btn-outline btn-lg" id="back-to-step3-btn">← Edit Answers</button>
+                <button type="submit" class="btn btn-primary btn-lg">
+                  Submit Application &amp; Save
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Official Application Confirmation Notice -->
+          <div id="ticket-reveal" class="certificate-reveal" hidden>
+            <div class="cert-status status-pending" id="cert-status-banner">Status: Pending Review</div>
+            <div class="grant-certificate" id="grant-certificate">
+              <div class="cert-top">
+                <div class="cert-issuer">
+                  <span class="cert-seal" aria-hidden="true">✦</span>
+                  <div>
+                    <span class="cert-org" id="cert-org">Ayomide Grant Initiative</span>
+                    <span class="cert-doc-type" id="cert-doc-type">Application Received</span>
+                  </div>
+                </div>
+                <span class="ticket-id" id="ticket-id">GR-2026-0000</span>
+              </div>
+
+              <div class="cert-body">
+                <span class="cert-pre">Registered Applicant / Organisation (<span id="ticket-username">@username</span>)</span>
+                <h3 id="ticket-name">Applicant Name</h3>
+                <p class="ticket-meta">
+                  <span id="ticket-location">Country</span> • <span id="ticket-type">Individual</span> • <strong id="ticket-vibe">Individual &amp; Family Relief</strong> • Requested: <strong id="ticket-amount">—</strong>
+                </p>
+                <div class="pending-notice-copy" id="ticket-secret">
+                  <p>Thank you for submitting your grant application.</p>
+                  <p>Your application has been successfully received and will undergo an eligibility and documentation review.</p>
+                  <p>Please note that submission does not guarantee approval. Any decision will be communicated through the official contact information provided in your application.</p>
+                  <p>There is no fee to apply or receive an approved grant.</p>
+                  <p>Thank you for your interest in our community assistance programme.</p>
+                </div>
+              </div>
+
+              <div class="cert-footer">
+                <span>Status: <strong id="cert-footer-status">Pending Review</strong></span>
+                <span id="ticket-date">Issued Today</span>
+              </div>
+            </div>
+
+            <div class="ticket-actions">
+              <a href="login.html" class="btn btn-primary">Open My Applicant Profile →</a>
+              <button type="button" class="btn btn-outline" id="copy-ticket-btn">Copy Reference ID</button>
+              <button type="button" class="btn btn-outline" id="another-entry-btn">Submit Another Application</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong id="footer-brand">Ayomide Grant Initiative</strong> • Charitable Grant Assistance Programme • <span id="footer-year">2026</span></p>
+      <div class="footer-links">
+        <a href="index.html" class="back-top">Home</a>
+        <a href="login.html" class="back-top">Applicant Login</a>
+        <a href="admin.html" class="back-top">Admin Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script src="apply.js"></script>
+</body>
+</html>

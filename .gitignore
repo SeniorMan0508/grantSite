@@ -1,0 +1,9 @@
+database/grants.db
+database/grants.db-shm
+database/grants.db-wal
+database/.session_secret
+.env
+.netlify/
+node_modules/
+.DS_Store
+Thumbs.db

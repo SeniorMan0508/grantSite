@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applicant Portal Login — Ayomide Grant Initiative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text" id="login-brand-name">Ayomide Grant Initiative</span>
+          <span class="brand-sub">Applicant Profile &amp; Status Portal</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Home</a>
+        <a href="apply.html" class="btn btn-primary btn-sm" id="nav-apply-btn">Apply for Grant</a>
+        <button type="button" class="btn btn-outline btn-sm" id="applicant-logout-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Applicant Sign In Card -->
+      <section id="applicant-login-section" class="admin-login-wrap">
+        <div class="admin-login-card">
+          <span class="section-kicker">Applicant Portal</span>
+          <h1>Sign in to your profile</h1>
+          <p class="muted-copy">
+            Enter the username and password you created during registration to check whether your grant application has been accepted.
+          </p>
+
+          <form id="applicant-login-form" class="grant-form" novalidate>
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input type="text" id="login-username" required autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" required autocomplete="current-password" />
+            </div>
+            <p class="form-error" id="applicant-login-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Sign In to My Profile</button>
+          </form>
+
+          <div class="auth-helper-links">
+            <a href="reset-password.html">Forgot your password? Reset Password</a>
+            <a href="apply.html">Need to apply? Start Grant Application</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Authenticated Separate Applicant Profile -->
+      <section id="applicant-profile-section" class="profile-wrap" hidden>
+        <div class="admin-topbar">
+          <div>
+            <span class="section-kicker">My Grant Profile</span>
+            <h1 class="admin-title" id="profile-greeting">Welcome back</h1>
+          </div>
+          <div class="admin-toolbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="refresh-profile-btn">Refresh Status ↻</button>
+            <span class="status-pill status-pending" id="profile-status-pill">Pending</span>
+          </div>
+        </div>
+
+        <!-- Status Notice Card -->
+        <div class="grant-certificate profile-notice-card" id="profile-notice-card">
+          <div class="cert-top">
+            <div class="cert-issuer">
+              <span class="cert-seal" aria-hidden="true">✦</span>
+              <div>
+                <span class="cert-org" id="profile-org">Ayomide Grant Initiative</span>
+                <span class="cert-doc-type" id="profile-notice-title">Application Received</span>
+              </div>
+            </div>
+            <span class="ticket-id" id="profile-ref-id">GR-2026-0000</span>
+          </div>
+
+          <div class="cert-body">
+            <div class="pending-notice-copy" id="profile-status-copy"></div>
+            <p class="officer-note-banner" id="profile-officer-note" hidden></p>
+          </div>
+
+          <div class="cert-footer">
+            <span>Username: <strong id="profile-username">@user</strong></span>
+            <span id="profile-updated-date">Submitted Today</span>
+          </div>
+        </div>
+
+        <!-- Full Submitted Profile Details (hidden once accepted so only the congratulation message is shown) -->
+        <div class="app-record-card profile-details-card" id="profile-details-card">
+          <div class="record-top">
+            <div class="record-id-group">
+              <strong>Submitted Application Profile</strong>
+            </div>
+            <span class="record-date" id="profile-submitted-date">—</span>
+          </div>
+
+          <div class="record-details" id="profile-details-grid"></div>
+          <div class="record-need" id="profile-narrative-box"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Ayomide Grant Initiative</strong> • Charitable Grant Assistance Programme</p>
+      <div class="footer-links">
+        <a href="index.html" class="back-top">Home</a>
+        <a href="reset-password.html" class="back-top">Reset Password</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

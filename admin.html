@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Ayomide Grant Initiative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text" id="admin-brand-name">Ayomide Grant Initiative</span>
+          <span class="brand-sub">Grant Distributor Admin Dashboard</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Public Portal</a>
+        <button type="button" class="btn btn-outline btn-sm" id="logout-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Admin Login Gate -->
+      <section id="admin-login-section" class="admin-login-wrap">
+        <div class="admin-login-card">
+          <span class="section-kicker">Restricted Access</span>
+          <h1>Grant Officer Sign In</h1>
+          <p class="muted-copy">
+            Enter your officer passcode to review pending applications, approve grants, and manage submissions.
+          </p>
+
+          <form id="admin-login-form" class="grant-form" novalidate>
+            <div class="form-group">
+              <label for="admin-passcode">Officer Passcode</label>
+              <input type="password" id="admin-passcode" required autocomplete="current-password" />
+            </div>
+            <p class="form-error" id="login-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-full">Unlock Admin Dashboard</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard Content -->
+      <section id="admin-dashboard" class="admin-dashboard" hidden>
+        <div class="admin-topbar">
+          <div>
+            <span class="section-kicker">Review Queue</span>
+            <h1 class="admin-title">Applicant Submissions</h1>
+            <span class="db-mode-banner" id="db-mode-banner"></span>
+          </div>
+          <div class="admin-toolbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="export-csv-btn">Export CSV</button>
+            <button type="button" class="btn btn-outline btn-sm btn-danger-outline" id="clear-all-btn">Clear All</button>
+          </div>
+        </div>
+
+        <!-- KPI Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Applications</span>
+            <strong class="stat-num" id="stat-total">0</strong>
+          </div>
+          <div class="stat-card stat-pending-card">
+            <span class="stat-label">Pending Review</span>
+            <strong class="stat-num" id="stat-pending">0</strong>
+          </div>
+          <div class="stat-card stat-accepted-card">
+            <span class="stat-label">Accepted</span>
+            <strong class="stat-num" id="stat-accepted">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Not Selected</span>
+            <strong class="stat-num" id="stat-declined">0</strong>
+          </div>
+        </div>
+
+        <!-- Filters & Search -->
+        <div class="admin-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter applications by status">
+            <button type="button" class="filter-tab active" data-filter="all">All</button>
+            <button type="button" class="filter-tab" data-filter="pending">Pending</button>
+            <button type="button" class="filter-tab" data-filter="accepted">Accepted</button>
+            <button type="button" class="filter-tab" data-filter="declined">Not Selected</button>
+          </div>
+
+          <div class="search-wrap">
+            <label for="admin-search" class="sr-only">Search applications</label>
+            <input type="search" id="admin-search" />
+          </div>
+        </div>
+
+        <!-- Applications List -->
+        <div id="applications-list" class="applications-list"></div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-bar" aria-label="Pagination">
+          <button type="button" class="btn btn-outline btn-sm" id="prev-page-btn">← Previous</button>
+          <span class="page-info" id="page-info">Page 1 of 1</span>
+          <button type="button" class="btn btn-outline btn-sm" id="next-page-btn">Next →</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
