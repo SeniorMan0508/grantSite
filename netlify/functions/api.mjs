@@ -9,6 +9,11 @@ const ADMIN_PASSCODE = (process.env.ADMIN_PASSCODE || "").trim();
 const TOKEN_SECRET =
   (process.env.TOKEN_SECRET || "").trim() ||
   crypto.createHash("sha256").update(SUPABASE_KEY || "local-dev-fallback").digest("hex");
+const ADMIN_NOTIFY_EMAIL = (process.env.ADMIN_NOTIFY_EMAIL || "Blackoutagentt@gmail.com").trim();
+const RESEND_API_KEY = (process.env.RESEND_API_KEY || "").trim();
+const RESEND_FROM = (process.env.RESEND_FROM || "Grant Initiative <onboarding@resend.dev>").trim();
+const BREVO_API_KEY = (process.env.BREVO_API_KEY || "").trim();
+const BREVO_SENDER_EMAIL = (process.env.BREVO_SENDER_EMAIL || ADMIN_NOTIFY_EMAIL).trim();
 
 const SELECT_COLS = [
   "reference_id",
@@ -141,6 +146,62 @@ function parseContentRangeTotal(headerVal) {
   if (!headerVal) return 0;
   const match = headerVal.match(/\/(\d+)$/);
   return match ? Number(match[1]) : 0;
+}
+
+async function notifyAdminNewApplication() {
+  if (!ADMIN_NOTIFY_EMAIL) return;
+  const subject = "New User Applied";
+  const text = "A new user has applied.";
+
+  try {
+    const signal =
+      typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+        ? AbortSignal.timeout(4000)
+        : undefined;
+
+    if (RESEND_API_KEY) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          from: RESEND_FROM,
+          to: [ADMIN_NOTIFY_EMAIL],
+          subject,
+          text
+        }),
+        signal
+      });
+      if (!res.ok) {
+        console.error("Resend notification failed with status:", res.status);
+      }
+      return;
+    }
+
+    if (BREVO_API_KEY) {
+      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          "api-key": BREVO_API_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          sender: { name: "Grant Initiative", email: BREVO_SENDER_EMAIL },
+          to: [{ email: ADMIN_NOTIFY_EMAIL }],
+          subject,
+          textContent: text
+        }),
+        signal
+      });
+      if (!res.ok) {
+        console.error("Brevo notification failed with status:", res.status);
+      }
+    }
+  } catch (err) {
+    console.error("Admin notification error:", err?.message || err);
+  }
 }
 
 async function sbFetch(pathAndQuery, options = {}) {
@@ -396,6 +457,8 @@ export default async function handler(req) {
           if (attempt === 4 || err.code !== "23505") throw err;
         }
       }
+
+      await notifyAdminNewApplication();
 
       const token = signToken(created.id, "profile", 1440);
       return json(201, { application: created, token });

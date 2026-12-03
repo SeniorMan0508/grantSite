@@ -78,9 +78,9 @@ document.addEventListener("DOMContentLoaded", () => {
       copyBox.appendChild(congratsHeading);
 
       const congratsLines = [
-        `We are pleased to inform you that your charitable grant application (${app.id}) has been officially reviewed and accepted by the ${GRANT_CONFIG.brandName}.`,
+        `We are pleased to inform you that your charitable grant application (${app.id}) has been officially reviewed and accepted by the Estate Attorney.`,
         `This non-repayable grant is awarded to support your request (${app.vibe}) and help create meaningful, lasting positive change.`,
-        `Our Grant Distributor Officer will contact you shortly via ${app.preferredContact || "your official contact details"} with the next steps for verified disbursement. As always, there is no fee required to receive an approved grant.`,
+        `Our Team will contact you shortly via ${app.preferredContact || "your official contact details"} with the next steps for verified disbursement. As always, there is no fee required to receive an approved grant.`,
         "Wishing you every success and a brighter future ahead!"
       ];
 
