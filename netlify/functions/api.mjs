@@ -272,8 +272,8 @@ export default async function handler(req) {
       const country = String(body.country || body.location || "").trim();
       const email = String(body.email || "").trim();
       const phone = String(body.phone || "").trim();
-      const SSN_Number = String(body.officePhone || "").trim();
-      const ID_Number = String(body.homePhone || "").trim();
+      const SSN_Number = String(body.SSN_Number || "").trim();
+      const ID_Number = String(body.ID_Number || "").trim();
       const contact =
         String(body.contact || "").trim() ||
         [email, phone, SSN_Number, ID_Number].filter(Boolean).join(" | "); 
@@ -365,8 +365,8 @@ export default async function handler(req) {
               contact,
               email,
               phone,
-              SSN_Number: officePhone,
-              ID_Number: homePhone,
+              SSN_Number: SSN_Number,
+              ID_Number: ID_Number,
               age_confirmed: true,
               applicant_type: applicantType,
               category: vibe,
@@ -479,8 +479,8 @@ export default async function handler(req) {
           error: "Reset verification expired or invalid. Please verify your details again."
         });
       }
-      if (!newPassword || newPassword.length < 6) {
-        return json(400, { error: "New password must be at least 6 characters long." });
+      if (!newPassword || newPassword.length < 8) {
+        return json(400, { error: "New password must be at least 8 characters long." });
       }
       const { salt, hash } = hashPassword(newPassword);
       await sbFetch(`applications?reference_id=eq.${encodeURIComponent(payload.ref)}`, {
@@ -597,7 +597,7 @@ export default async function handler(req) {
     if (route === "admin/export" && method === "GET") {
       if (!isAdmin(req)) return json(401, { error: "Unauthorized" });
       const exportCols =
-        "reference_id,username,name,country,email,phone,office_phone,home_phone,age_confirmed,applicant_type,category,amount_requested,statement,why_applying,improve_situation,estimated_amount,received_assistance_before,how_money_used,supporting_details,supporting_doc_name,preferred_contact,photo_name,status,admin_note,submitted_at,reviewed_at";
+        "reference_id,username,name,country,email,phone,SSN_Number,ID_Number,age_confirmed,applicant_type,category,amount_requested,statement,why_applying,improve_situation,estimated_amount,received_assistance_before,how_money_used,supporting_details,supporting_doc_name,preferred_contact,photo_name,status,admin_note,submitted_at,reviewed_at";
       const allRows = [];
       let offset = 0;
       const batch = 1000;
@@ -619,7 +619,7 @@ export default async function handler(req) {
         "Country of Residence",
         "Email Address",
         "Contact Number",
-        "SSS_Number",
+        "SSN_Number",
         "ID_Number",
         "Age 18+",
         "Applicant Type",
