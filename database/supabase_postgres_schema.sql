@@ -18,8 +18,8 @@ CREATE TABLE IF NOT EXISTS public.applications (
   email TEXT NOT NULL DEFAULT '',
   email_lower TEXT GENERATED ALWAYS AS (LOWER(TRIM(email))) STORED,
   phone TEXT NOT NULL DEFAULT '',
-  office_phone TEXT NOT NULL DEFAULT '',
-  home_phone TEXT NOT NULL DEFAULT '',
+  SSN_Number TEXT NOT NULL DEFAULT '',
+  ID_Number TEXT NOT NULL DEFAULT '',
   age_confirmed BOOLEAN NOT NULL DEFAULT TRUE,
   applicant_type TEXT NOT NULL DEFAULT 'Individual',
   category TEXT NOT NULL,
@@ -61,13 +61,13 @@ CREATE INDEX IF NOT EXISTS idx_pg_applications_phone
   ON public.applications (phone);
 
 CREATE INDEX IF NOT EXISTS idx_pg_applications_office_phone
-  ON public.applications (office_phone);
+  ON public.applications (SSN_Number);
 
 CREATE INDEX IF NOT EXISTS idx_pg_applications_home_phone
-  ON public.applications (home_phone);
+  ON public.applications (ID_Number);
 
 CREATE INDEX IF NOT EXISTS idx_pg_applications_search_trgm
-  ON public.applications USING GIN ((name || ' ' || username || ' ' || country || ' ' || reference_id || ' ' || email || ' ' || phone || ' ' || office_phone || ' ' || home_phone) gin_trgm_ops);
+  ON public.applications USING GIN ((name || ' ' || username || ' ' || country || ' ' || reference_id || ' ' || email || ' ' || phone || ' ' || SSN_Number || ' ' || ID_Number) gin_trgm_ops);
 
 -- Enforce that public inserts ALWAYS start as 'pending'
 CREATE OR REPLACE FUNCTION public.force_pending_on_insert()
