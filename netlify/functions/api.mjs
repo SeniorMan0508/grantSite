@@ -1,10 +1,13 @@
 import crypto from "node:crypto";
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
-const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || "ayomide2026";
+const SUPABASE_URL = (process.env.SUPABASE_URL || "")
+  .trim()
+  .replace(/\/rest\/v1\/?$/, "")
+  .replace(/\/+$/, "");
+const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+const ADMIN_PASSCODE = (process.env.ADMIN_PASSCODE || "").trim();
 const TOKEN_SECRET =
-  process.env.TOKEN_SECRET ||
+  (process.env.TOKEN_SECRET || "").trim() ||
   crypto.createHash("sha256").update(SUPABASE_KEY || "local-dev-fallback").digest("hex");
 
 const SELECT_COLS = [
@@ -131,7 +134,7 @@ function verifyToken(token, expectedPurpose) {
 }
 
 function isAdmin(req) {
-  return (req.headers.get("x-admin-passcode") || "") === ADMIN_PASSCODE;
+  return Boolean(ADMIN_PASSCODE) && (req.headers.get("x-admin-passcode") || "") === ADMIN_PASSCODE;
 }
 
 function parseContentRangeTotal(headerVal) {
@@ -486,6 +489,9 @@ export default async function handler(req) {
 
     /* ---------------- Admin Endpoints ---------------- */
     if (route === "admin/login" && method === "POST") {
+      if (!ADMIN_PASSCODE) {
+        return json(500, { ok: false, error: "ADMIN_PASSCODE is not set in Netlify Environment Variables." });
+      }
       const body = await req.json();
       if (String(body.passcode || "").trim() === ADMIN_PASSCODE) {
         return json(200, { ok: true });
