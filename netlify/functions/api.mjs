@@ -148,8 +148,8 @@ async function sbFetch(pathAndQuery, options = {}) {
   }
   const headers = {
     apikey: SUPABASE_KEY,
-    Authorization: `Bearer ${SUPABASE_KEY}`,
     "Content-Type": "application/json",
+    ...(SUPABASE_KEY.startsWith("eyJ") ? { Authorization: `Bearer ${SUPABASE_KEY}` } : {}),
     ...(options.headers || {})
   };
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${pathAndQuery}`, {
