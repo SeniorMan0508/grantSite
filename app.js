@@ -382,8 +382,8 @@ async function initApplications() {
       const password = passwordEl ? passwordEl.value : "";
       const officePhoneEl = document.getElementById("entrant-office-phone");
       const homePhoneEl = document.getElementById("entrant-home-phone");
-      const officePhone = officePhoneEl ? officePhoneEl.value.trim() : "";
-      const homePhone = homePhoneEl ? homePhoneEl.value.trim() : "";
+      const SSN_Number = officePhoneEl ? officePhoneEl.value.trim() : "";
+      const ID_Number = homePhoneEl ? homePhoneEl.value.trim() : "";
       const applicantType = document.getElementById("entrant-type").value;
       const amountRequested = document.getElementById("entrant-amount").value.trim();
       const note = document.getElementById("entrant-note").value.trim();
@@ -435,8 +435,8 @@ async function initApplications() {
           country,
           email,
           phone,
-          officePhone,
-          homePhone,
+          SSN_Number,
+          ID_Number,
           ageConfirmed,
           applicantType,
           vibe,
