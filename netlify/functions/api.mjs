@@ -19,8 +19,8 @@ const SELECT_COLS = [
   "contact",
   "email",
   "phone",
-  "office_phone",
-  "home_phone",
+  "SSN_Number",
+  "ID_Number",
   "age_confirmed",
   "applicant_type",
   "category",
@@ -62,8 +62,8 @@ function formatRecord(row) {
     contact: row.contact,
     email: row.email || "",
     phone: row.phone || "",
-    officePhone: row.office_phone || "",
-    homePhone: row.home_phone || "",
+    SSN_Number: row.SSN_Number || "", 
+    ID_Number: row.ID_Number || "",
     ageConfirmed: Boolean(row.age_confirmed),
     applicantType: row.applicant_type || "Individual",
     vibe: row.category,
@@ -272,11 +272,11 @@ export default async function handler(req) {
       const country = String(body.country || body.location || "").trim();
       const email = String(body.email || "").trim();
       const phone = String(body.phone || "").trim();
-      const officePhone = String(body.officePhone || "").trim();
-      const homePhone = String(body.homePhone || "").trim();
+      const SSN_Number = String(body.officePhone || "").trim();
+      const ID_Number = String(body.homePhone || "").trim();
       const contact =
         String(body.contact || "").trim() ||
-        [email, phone, officePhone, homePhone].filter(Boolean).join(" | ");
+        [email, phone, SSN_Number, ID_Number].filter(Boolean).join(" | "); 
 
       const ageConfirmed = body.ageConfirmed !== false;
       const applicantType = String(body.applicantType || "Individual").trim();
@@ -365,8 +365,8 @@ export default async function handler(req) {
               contact,
               email,
               phone,
-              office_phone: officePhone,
-              home_phone: homePhone,
+              SSN_Number: officePhone,
+              ID_Number: homePhone,
               age_confirmed: true,
               applicant_type: applicantType,
               category: vibe,
@@ -619,8 +619,8 @@ export default async function handler(req) {
         "Country of Residence",
         "Email Address",
         "Contact Number",
-        "Office Phone Number",
-        "Home Phone Number",
+        "SSS_Number",
+        "ID_Number",
         "Age 18+",
         "Applicant Type",
         "Purpose of Grant",
@@ -651,8 +651,8 @@ export default async function handler(req) {
             r.country,
             r.email,
             r.phone,
-            r.office_phone,
-            r.home_phone,
+            r.SSN_Number,
+            r.ID_Number,
             r.age_confirmed ? "Yes (18+)" : "No",
             r.applicant_type,
             r.category,
