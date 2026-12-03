@@ -5,13 +5,6 @@
 [functions]
   node_bundler = "esbuild"
 
-# Route all /api/* requests to the serverless Netlify Function
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
-  status = 200
-  force = true
-
 # Block local-only server/database files from public static access on Netlify
 [[redirects]]
   from = "/database/*"

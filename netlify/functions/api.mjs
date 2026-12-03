@@ -195,6 +195,10 @@ export default async function handler(req) {
     const route = url.pathname.replace(/^\/(\.netlify\/functions\/api|api)\/?/, "");
     const method = req.method.toUpperCase();
 
+    if (method === "OPTIONS") {
+      return new Response(null, { status: 204 });
+    }
+
     /* ---------------- Health & Public Summary ---------------- */
     if (route === "health" && method === "GET") {
       const total = await countByStatus();
@@ -678,3 +682,7 @@ export default async function handler(req) {
     return json(err.status || 500, { error: err.message || "Internal server error." });
   }
 }
+
+export const config = {
+  path: "/api/*"
+};
