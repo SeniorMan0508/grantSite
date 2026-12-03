@@ -30,16 +30,27 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg);
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+main,
+section,
+header,
+footer {
+  max-width: 100%;
 }
 
 img {
@@ -105,6 +116,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
+  min-width: 0;
   text-decoration: none;
   color: var(--ink);
 }
@@ -129,6 +141,7 @@ img {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
 
 .brand-text {
@@ -476,6 +489,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 0.75rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--border);
@@ -516,6 +530,8 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
   font-size: 0.9rem;
   padding-bottom: 0.55rem;
   border-bottom: 1px dashed var(--border);
@@ -528,6 +544,8 @@ img {
 .fact-row dd {
   margin: 0;
   font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .memo-box {
@@ -967,6 +985,8 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-size: 0.88rem;
   font-weight: 700;
   margin-bottom: 0.85rem;
@@ -994,7 +1014,8 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
   font-size: 0.86rem;
   padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--bg-alt);
@@ -1352,7 +1373,8 @@ img {
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
 }
 
 .sr-only {
@@ -1455,6 +1477,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.35rem;
 }
@@ -1843,6 +1866,7 @@ img {
   border-radius: 50%;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   background: var(--bg-alt);
   border: 1px solid var(--border);
   font-size: 0.8rem;
@@ -2104,6 +2128,7 @@ img {
   margin-top: 0.55rem;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.85rem;
   padding: 0.75rem;
   border-radius: var(--radius-sm);
@@ -2171,6 +2196,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
@@ -2259,15 +2285,68 @@ img {
   color: var(--primary);
 }
 
-/* Grid overflow safeguards */
+/* Grid & flex overflow safeguards */
 .hero-grid > *,
 .apply-grid > *,
 .eligibility-grid > *,
+.tracks-grid > *,
+.timeline-grid > *,
+.stats-grid > *,
 .record-details > *,
+.vibe-options > *,
+.yesno-options > *,
+.qa-interactive-list > *,
+.applications-list > *,
+.faq-list > *,
+.wizard-stepper > *,
+.form-row > *,
 .form-group,
 .apply-panel,
-.dossier-card {
+.apply-sidebar,
+.dossier-card,
+.hero-card,
+.ledger-card,
+.status-lookup-card,
+.admin-login-card,
+.app-record-card,
+.grant-certificate,
+.profile-wrap,
+.account-setup-box,
+.checkbox-card,
+.review-row,
+.header-inner,
+.header-actions,
+.cert-issuer > div,
+.qa-trigger > span:first-child {
   min-width: 0;
+}
+
+.eyebrow,
+.hero-title,
+.section-title,
+.ticket-secret,
+.pending-notice-copy,
+.pending-notice-copy p,
+.officer-note-banner,
+.detail-cell strong,
+.record-need p,
+.review-val,
+.lookup-msg,
+.faq-item summary,
+.qa-trigger,
+.photo-preview-meta,
+.doc-preview-bar span {
+  overflow-wrap: anywhere;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.lookup-form input,
+.search-wrap input,
+.admin-note-input {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .file-input {
@@ -2344,6 +2423,21 @@ img {
   color: var(--primary);
 }
 
+/* Prevent mobile browser auto-zoom when focusing inputs */
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .form-group input,
+  .form-group select,
+  .form-group textarea,
+  .lookup-form input,
+  .search-wrap input,
+  .admin-note-input {
+    font-size: 16px;
+  }
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid,
@@ -2371,6 +2465,7 @@ img {
 @media (max-width: 720px) {
   .header-inner {
     flex-wrap: wrap;
+    gap: 0.65rem;
     padding: 0.65rem 0;
     min-height: 64px;
   }
@@ -2409,7 +2504,9 @@ img {
 
   .search-wrap {
     max-width: none;
-    min-width: 100%;
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
   }
 }
 
@@ -2423,12 +2520,34 @@ img {
     gap: 0.35rem;
   }
 
+  .eyebrow {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hero-title {
+    font-size: clamp(1.8rem, 7.8vw, 2.35rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 6.8vw, 2rem);
+  }
+
+  .admin-title {
+    font-size: clamp(1.45rem, 6.5vw, 1.85rem);
+  }
+
   .brand-text {
     font-size: 0.96rem;
   }
 
   .brand-sub {
     font-size: 0.66rem;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+    max-width: 100%;
   }
 
   .header-actions .btn-sm {
@@ -2483,7 +2602,18 @@ img {
 
   .grant-certificate {
     padding: 1.15rem;
-    outline-width: 2px;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--gold-soft);
+  }
+
+  .congrats-card {
+    box-shadow: 0 0 0 2px #DCFCE7;
+  }
+
+  .record-photo-img {
+    max-width: 100%;
+    width: 100%;
+    max-height: 220px;
   }
 
   .qa-trigger {
@@ -2511,6 +2641,10 @@ img {
   .review-row {
     flex-direction: column;
     gap: 0.2rem;
+  }
+
+  .review-label {
+    flex-shrink: 1;
   }
 
   .review-val {
@@ -2564,9 +2698,57 @@ img {
   .lookup-form .btn {
     width: 100%;
   }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 380px) {
+  .container {
+    width: min(1140px, calc(100% - 1.25rem));
+  }
+
+  .header-inner {
+    gap: 0.45rem;
+  }
+
+  .brand-crest {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-text {
+    font-size: 0.88rem;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .header-actions .btn-sm {
+    padding: 0.4rem 0.62rem;
+    font-size: 0.76rem;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .apply-panel,
+  .admin-login-card,
+  .dossier-card,
+  .app-record-card {
+    padding: 1rem;
+  }
+
   .countdown-grid {
     gap: 0.35rem;
   }

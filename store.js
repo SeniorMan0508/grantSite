@@ -5,8 +5,8 @@
  * Zero application records are stored in browser localStorage.
  */
 const GRANT_CONFIG = {
-  brandName: "Ayomide Grant Initiative",
-  hostName: "Ayomide",
+  brandName: "Warren Buffett grant distributor officer",
+  hostName: "Warren Buffett",
   countdownHours: 48,
   pendingMessage:
     "Thank you for submitting your grant application. Your application has been successfully received and will undergo an eligibility and documentation review. Please note that submission does not guarantee approval. Any decision will be communicated through the official contact information provided in your application. There is no fee to apply or receive an approved grant. Thank you for your interest in our community assistance programme.",
@@ -258,7 +258,7 @@ const GrantStore = {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ayomide-grant-applications-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `Warren Buffett-grant-applications-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
