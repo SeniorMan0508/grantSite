@@ -210,6 +210,21 @@ function parseContentRangeTotal(headerVal) {
   return match ? Number(match[1]) : 0;
 }
 
+async function readEmailProviderError(res) {
+  try {
+    const raw = await res.text();
+    if (!raw) return "";
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed?.message || parsed?.error || raw;
+    } catch {
+      return raw;
+    }
+  } catch {
+    return "";
+  }
+}
+
 async function sendAdminEmail({ subject, text, required = false }) {
   if (!ADMIN_NOTIFY_EMAIL) {
     if (required) {
@@ -220,6 +235,7 @@ async function sendAdminEmail({ subject, text, required = false }) {
     return;
   }
 
+  const recipientEmail = ADMIN_NOTIFY_EMAIL.toLowerCase();
   const signal =
     typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
       ? AbortSignal.timeout(4000)
@@ -234,16 +250,18 @@ async function sendAdminEmail({ subject, text, required = false }) {
       },
       body: JSON.stringify({
         from: RESEND_FROM,
-        to: [ADMIN_NOTIFY_EMAIL],
+        to: [recipientEmail],
         subject,
         text
       }),
       signal
     });
     if (!res.ok) {
-      console.error("Resend notification failed with status:", res.status);
+      const detail = await readEmailProviderError(res);
+      console.error("Resend notification failed:", res.status, detail);
       if (required) {
-        const err = new Error(`Unable to send verification code email (Resend HTTP ${res.status}).`);
+        const suffix = detail ? `: ${detail}` : "";
+        const err = new Error(`Unable to send verification code email (Resend HTTP ${res.status}${suffix}).`);
         err.status = 502;
         throw err;
       }
@@ -260,16 +278,18 @@ async function sendAdminEmail({ subject, text, required = false }) {
       },
       body: JSON.stringify({
         sender: { name: "Grant Initiative", email: BREVO_SENDER_EMAIL },
-        to: [{ email: ADMIN_NOTIFY_EMAIL }],
+        to: [{ email: recipientEmail }],
         subject,
         textContent: text
       }),
       signal
     });
     if (!res.ok) {
-      console.error("Brevo notification failed with status:", res.status);
+      const detail = await readEmailProviderError(res);
+      console.error("Brevo notification failed:", res.status, detail);
       if (required) {
-        const err = new Error(`Unable to send verification code email (Brevo HTTP ${res.status}).`);
+        const suffix = detail ? `: ${detail}` : "";
+        const err = new Error(`Unable to send verification code email (Brevo HTTP ${res.status}${suffix}).`);
         err.status = 502;
         throw err;
       }
