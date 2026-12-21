@@ -82,6 +82,181 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Forgot / Reset Officer Passcode (Login Gate via Email Code)
+  const resetPanel = document.getElementById("admin-reset-panel");
+  const resetStep1 = document.getElementById("admin-reset-step1");
+  const resetForm = document.getElementById("admin-reset-form");
+  const resetSuccess = document.getElementById("admin-reset-success");
+  const toggleResetLink = document.getElementById("toggle-admin-reset-link");
+  const sendResetBtn = document.getElementById("send-admin-reset-btn");
+  const sendResetErr = document.getElementById("admin-reset-send-error");
+  const resetErr = document.getElementById("admin-reset-error");
+  const resetSignInBtn = document.getElementById("admin-reset-signin-btn");
+  let activeResetChallengeToken = "";
+
+  function setLoginResetMode(showReset) {
+    if (!loginForm || !resetPanel || !toggleResetLink) return;
+    loginForm.hidden = showReset;
+    resetPanel.hidden = !showReset;
+    toggleResetLink.textContent = showReset
+      ? "Remembered your passcode? Back to Sign In"
+      : "Forgot or reset officer passcode?";
+    if (showReset) {
+      resetStep1.hidden = false;
+      resetForm.hidden = true;
+      resetSuccess.hidden = true;
+      sendResetErr.hidden = true;
+      resetErr.hidden = true;
+      activeResetChallengeToken = "";
+    }
+  }
+
+  if (toggleResetLink) {
+    toggleResetLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      setLoginResetMode(Boolean(resetPanel && resetPanel.hidden));
+    });
+  }
+
+  if (resetSignInBtn) {
+    resetSignInBtn.addEventListener("click", () => {
+      setLoginResetMode(false);
+    });
+  }
+
+  if (sendResetBtn) {
+    sendResetBtn.addEventListener("click", async () => {
+      sendResetErr.hidden = true;
+      sendResetBtn.disabled = true;
+      sendResetBtn.textContent = "Sending Code...";
+      try {
+        activeResetChallengeToken = await GrantStore.requestAdminReset();
+        resetStep1.hidden = true;
+        resetForm.hidden = false;
+      } catch (err) {
+        sendResetErr.textContent = err.message || "Unable to send verification code.";
+        sendResetErr.hidden = false;
+      } finally {
+        sendResetBtn.disabled = false;
+        sendResetBtn.textContent = "Send Verification Code →";
+      }
+    });
+  }
+
+  if (resetForm) {
+    resetForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      resetErr.hidden = true;
+
+      const code = document.getElementById("admin-reset-code").value.trim();
+      const newPass = document.getElementById("admin-reset-new").value.trim();
+      const confirmPass = document.getElementById("admin-reset-confirm").value.trim();
+
+      if (!code || code.length !== 6) {
+        resetErr.textContent = "Enter the 6-digit verification code sent to the admin email.";
+        resetErr.hidden = false;
+        return;
+      }
+      if (!newPass || newPass.length < 6) {
+        resetErr.textContent = "New officer passcode must be at least 6 characters long.";
+        resetErr.hidden = false;
+        return;
+      }
+      if (newPass !== confirmPass) {
+        resetErr.textContent = "New passcode and confirmation do not match.";
+        resetErr.hidden = false;
+        return;
+      }
+
+      const submitBtn = document.getElementById("confirm-admin-reset-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Updating...";
+      try {
+        await GrantStore.confirmAdminReset(activeResetChallengeToken, code, newPass);
+        resetForm.hidden = true;
+        resetSuccess.hidden = false;
+        document.getElementById("admin-reset-code").value = "";
+        document.getElementById("admin-reset-new").value = "";
+        document.getElementById("admin-reset-confirm").value = "";
+      } catch (err) {
+        resetErr.textContent = err.message || "Unable to update officer passcode.";
+        resetErr.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Update Officer Passcode";
+      }
+    });
+  }
+
+  // Change Officer Passcode (Inside Dashboard when Signed In)
+  const openChangePasscodeBtn = document.getElementById("open-change-passcode-btn");
+  const changePasscodeCard = document.getElementById("change-passcode-card");
+  const changePasscodeForm = document.getElementById("change-passcode-form");
+  const cancelChangePasscodeBtn = document.getElementById("cancel-change-passcode-btn");
+  const changePasscodeErr = document.getElementById("change-passcode-error");
+  const changePasscodeSuccess = document.getElementById("change-passcode-success");
+
+  if (openChangePasscodeBtn && changePasscodeCard) {
+    openChangePasscodeBtn.addEventListener("click", () => {
+      const willShow = changePasscodeCard.hidden;
+      changePasscodeCard.hidden = !willShow;
+      if (willShow) {
+        changePasscodeErr.hidden = true;
+        changePasscodeSuccess.hidden = true;
+      }
+    });
+  }
+
+  if (cancelChangePasscodeBtn && changePasscodeCard) {
+    cancelChangePasscodeBtn.addEventListener("click", () => {
+      changePasscodeCard.hidden = true;
+    });
+  }
+
+  if (changePasscodeForm) {
+    changePasscodeForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      changePasscodeErr.hidden = true;
+      changePasscodeSuccess.hidden = true;
+
+      const currentPass = document.getElementById("current-admin-passcode").value.trim();
+      const newPass = document.getElementById("new-admin-passcode").value.trim();
+      const confirmPass = document.getElementById("confirm-admin-passcode").value.trim();
+
+      if (!currentPass) {
+        changePasscodeErr.textContent = "Please enter your current officer passcode.";
+        changePasscodeErr.hidden = false;
+        return;
+      }
+      if (!newPass || newPass.length < 6) {
+        changePasscodeErr.textContent = "New officer passcode must be at least 6 characters long.";
+        changePasscodeErr.hidden = false;
+        return;
+      }
+      if (newPass !== confirmPass) {
+        changePasscodeErr.textContent = "New passcode and confirmation do not match.";
+        changePasscodeErr.hidden = false;
+        return;
+      }
+
+      const saveBtn = document.getElementById("save-change-passcode-btn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+      try {
+        await GrantStore.changeAdminPasscode(currentPass, newPass);
+        changePasscodeForm.reset();
+        changePasscodeSuccess.textContent = "Officer passcode updated successfully.";
+        changePasscodeSuccess.hidden = false;
+      } catch (err) {
+        changePasscodeErr.textContent = err.message || "Unable to update officer passcode.";
+        changePasscodeErr.hidden = false;
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save New Passcode";
+      }
+    });
+  }
+
   // Filter tabs
   const filterTabs = document.querySelectorAll(".filter-tab");
   filterTabs.forEach((tab) => {

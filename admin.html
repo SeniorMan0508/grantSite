@@ -51,6 +51,56 @@
             <p class="form-error" id="login-error" role="alert" hidden></p>
             <button type="submit" class="btn btn-primary btn-lg btn-full">Unlock Admin Dashboard</button>
           </form>
+
+          <!-- Admin Passcode Reset via Email Code -->
+          <div id="admin-reset-panel" hidden>
+            <div id="admin-reset-step1" class="grant-form">
+              <p class="muted-copy">
+                We will send a 6-digit verification code to the registered admin email address (<strong>Blackoutagentt@gmail.com</strong>).
+              </p>
+              <p class="form-error" id="admin-reset-send-error" role="alert" hidden></p>
+              <button type="button" class="btn btn-primary btn-lg btn-full" id="send-admin-reset-btn">
+                Send Verification Code →
+              </button>
+            </div>
+
+            <form id="admin-reset-form" class="grant-form" novalidate hidden>
+              <p class="muted-copy">
+                Enter the 6-digit code sent to the admin email and choose a new officer passcode.
+              </p>
+              <div class="form-group">
+                <label for="admin-reset-code">6-Digit Verification Code</label>
+                <input type="text" id="admin-reset-code" inputmode="numeric" maxlength="6" required />
+              </div>
+              <div class="form-group">
+                <label for="admin-reset-new">New Officer Passcode (at least 6 characters)</label>
+                <input type="password" id="admin-reset-new" required autocomplete="new-password" />
+              </div>
+              <div class="form-group">
+                <label for="admin-reset-confirm">Confirm New Passcode</label>
+                <input type="password" id="admin-reset-confirm" required autocomplete="new-password" />
+              </div>
+              <p class="form-error" id="admin-reset-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="confirm-admin-reset-btn">
+                Update Officer Passcode
+              </button>
+            </form>
+
+            <div id="admin-reset-success" class="reset-success-box" hidden>
+              <div class="cert-status status-accepted">Passcode Updated</div>
+              <p class="muted-copy">
+                Your officer passcode has been reset. You can now sign in with your new passcode.
+              </p>
+              <button type="button" class="btn btn-primary btn-lg btn-full" id="admin-reset-signin-btn">
+                Continue to Officer Sign In →
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-helper-links">
+            <a href="#reset-passcode" id="toggle-admin-reset-link">Forgot or reset officer passcode?</a>
+            <a href="index.html">Return to Public Portal</a>
+          </div>
         </div>
       </section>
 
@@ -63,9 +113,38 @@
             <span class="db-mode-banner" id="db-mode-banner"></span>
           </div>
           <div class="admin-toolbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="open-change-passcode-btn">Reset Passcode</button>
             <button type="button" class="btn btn-outline btn-sm" id="export-csv-btn">Export CSV</button>
             <button type="button" class="btn btn-outline btn-sm btn-danger-outline" id="clear-all-btn">Clear All</button>
           </div>
+        </div>
+
+        <!-- Inline Change Officer Passcode Card (when signed in) -->
+        <div id="change-passcode-card" class="app-record-card" hidden style="margin-bottom: 1.25rem;">
+          <h2 style="margin: 0 0 0.35rem; font-size: 1.15rem;">Change Officer Passcode</h2>
+          <p class="muted-copy" style="margin-bottom: 1rem;">
+            Update the admin dashboard passcode directly while signed in.
+          </p>
+          <form id="change-passcode-form" class="grant-form" novalidate>
+            <div class="form-group">
+              <label for="current-admin-passcode">Current Officer Passcode</label>
+              <input type="password" id="current-admin-passcode" required autocomplete="current-password" />
+            </div>
+            <div class="form-group">
+              <label for="new-admin-passcode">New Officer Passcode (at least 6 characters)</label>
+              <input type="password" id="new-admin-passcode" required autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+              <label for="confirm-admin-passcode">Confirm New Passcode</label>
+              <input type="password" id="confirm-admin-passcode" required autocomplete="new-password" />
+            </div>
+            <p class="form-error" id="change-passcode-error" role="alert" hidden></p>
+            <p class="officer-note-banner" id="change-passcode-success" hidden></p>
+            <div class="record-btn-group">
+              <button type="submit" class="btn btn-primary btn-sm" id="save-change-passcode-btn">Save New Passcode</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancel-change-passcode-btn">Close</button>
+            </div>
+          </form>
         </div>
 
         <!-- KPI Stats -->

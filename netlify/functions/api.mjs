@@ -138,8 +138,70 @@ function verifyToken(token, expectedPurpose) {
   }
 }
 
-function isAdmin(req) {
-  return Boolean(ADMIN_PASSCODE) && (req.headers.get("x-admin-passcode") || "") === ADMIN_PASSCODE;
+async function getStoredAdminPasscodeHash() {
+  try {
+    const { data } = await sbFetch("admin_settings?select=value&key=eq.admin_passcode_hash&limit=1");
+    if (!data || data.length === 0 || !data[0].value) return null;
+    const parsed = JSON.parse(data[0].value);
+    if (parsed && parsed.salt && parsed.hash) return parsed;
+    return null;
+  } catch (err) {
+    // Allow fallback to Netlify env ADMIN_PASSCODE if admin_settings table is not created yet.
+    const msg = String(err?.message || "");
+    if (err?.code === "PGRST205" || err?.code === "42P01" || err?.status === 404 || msg.includes("admin_settings")) {
+      return null;
+    }
+    throw err;
+  }
+}
+
+async function saveStoredAdminPasscodeHash(passcode) {
+  const { salt, hash } = hashPassword(passcode);
+  try {
+    await sbFetch("admin_settings?on_conflict=key", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+      body: JSON.stringify({
+        key: "admin_passcode_hash",
+        value: JSON.stringify({ salt, hash }),
+        updated_at: new Date().toISOString()
+      })
+    });
+  } catch (err) {
+    const msg = String(err?.message || "");
+    if (err?.code === "PGRST205" || err?.code === "42P01" || msg.includes("admin_settings")) {
+      const setupErr = new Error(
+        "Database table 'admin_settings' is missing in Supabase. Run the admin_settings SQL in Supabase SQL Editor first."
+      );
+      setupErr.status = 500;
+      throw setupErr;
+    }
+    throw err;
+  }
+}
+
+async function verifyAdminPasscode(candidate) {
+  const trimmed = String(candidate || "").trim();
+  const stored = await getStoredAdminPasscodeHash();
+  if (stored) {
+    return {
+      configured: true,
+      valid: Boolean(trimmed) && verifyPassword(trimmed, stored.salt, stored.hash)
+    };
+  }
+  if (!ADMIN_PASSCODE) {
+    return { configured: false, valid: false };
+  }
+  return {
+    configured: true,
+    valid: Boolean(trimmed) && trimmed === ADMIN_PASSCODE
+  };
+}
+
+async function isAdmin(req) {
+  const candidate = req.headers.get("x-admin-passcode") || "";
+  const { valid } = await verifyAdminPasscode(candidate);
+  return valid;
 }
 
 function parseContentRangeTotal(headerVal) {
@@ -148,57 +210,87 @@ function parseContentRangeTotal(headerVal) {
   return match ? Number(match[1]) : 0;
 }
 
+async function sendAdminEmail({ subject, text, required = false }) {
+  if (!ADMIN_NOTIFY_EMAIL) {
+    if (required) {
+      const err = new Error("Admin notification email is not configured.");
+      err.status = 500;
+      throw err;
+    }
+    return;
+  }
+
+  const signal =
+    typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+      ? AbortSignal.timeout(4000)
+      : undefined;
+
+  if (RESEND_API_KEY) {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: RESEND_FROM,
+        to: [ADMIN_NOTIFY_EMAIL],
+        subject,
+        text
+      }),
+      signal
+    });
+    if (!res.ok) {
+      console.error("Resend notification failed with status:", res.status);
+      if (required) {
+        const err = new Error(`Unable to send verification code email (Resend HTTP ${res.status}).`);
+        err.status = 502;
+        throw err;
+      }
+    }
+    return;
+  }
+
+  if (BREVO_API_KEY) {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": BREVO_API_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        sender: { name: "Grant Initiative", email: BREVO_SENDER_EMAIL },
+        to: [{ email: ADMIN_NOTIFY_EMAIL }],
+        subject,
+        textContent: text
+      }),
+      signal
+    });
+    if (!res.ok) {
+      console.error("Brevo notification failed with status:", res.status);
+      if (required) {
+        const err = new Error(`Unable to send verification code email (Brevo HTTP ${res.status}).`);
+        err.status = 502;
+        throw err;
+      }
+    }
+    return;
+  }
+
+  if (required) {
+    const err = new Error("Email delivery is not configured. Set RESEND_API_KEY or BREVO_API_KEY in Netlify.");
+    err.status = 500;
+    throw err;
+  }
+}
+
 async function notifyAdminNewApplication() {
-  if (!ADMIN_NOTIFY_EMAIL) return;
-  const subject = "New User Applied";
-  const text = "A new user has applied.";
-
   try {
-    const signal =
-      typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
-        ? AbortSignal.timeout(4000)
-        : undefined;
-
-    if (RESEND_API_KEY) {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${RESEND_API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          from: RESEND_FROM,
-          to: [ADMIN_NOTIFY_EMAIL],
-          subject,
-          text
-        }),
-        signal
-      });
-      if (!res.ok) {
-        console.error("Resend notification failed with status:", res.status);
-      }
-      return;
-    }
-
-    if (BREVO_API_KEY) {
-      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: {
-          "api-key": BREVO_API_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          sender: { name: "Grant Initiative", email: BREVO_SENDER_EMAIL },
-          to: [{ email: ADMIN_NOTIFY_EMAIL }],
-          subject,
-          textContent: text
-        }),
-        signal
-      });
-      if (!res.ok) {
-        console.error("Brevo notification failed with status:", res.status);
-      }
-    }
+    await sendAdminEmail({
+      subject: "New User Applied",
+      text: "A new user has applied.",
+      required: false
+    });
   } catch (err) {
     console.error("Admin notification error:", err?.message || err);
   }
@@ -555,18 +647,77 @@ export default async function handler(req) {
 
     /* ---------------- Admin Endpoints ---------------- */
     if (route === "admin/login" && method === "POST") {
-      if (!ADMIN_PASSCODE) {
+      const body = await req.json();
+      const { configured, valid } = await verifyAdminPasscode(body.passcode);
+      if (!configured) {
         return json(500, { ok: false, error: "ADMIN_PASSCODE is not set in Netlify Environment Variables." });
       }
-      const body = await req.json();
-      if (String(body.passcode || "").trim() === ADMIN_PASSCODE) {
+      if (valid) {
         return json(200, { ok: true });
       }
       return json(401, { ok: false, error: "Incorrect officer passcode." });
     }
 
+    if (route === "admin/reset-request" && method === "POST") {
+      const code = String(crypto.randomInt(100000, 1000000));
+      const nonce = crypto.randomBytes(12).toString("hex");
+      const otpHash = crypto.createHmac("sha256", TOKEN_SECRET).update(`${nonce}:${code}`).digest("hex");
+      const challengeToken = signToken(`${nonce}:${otpHash}`, "admin-reset", 10);
+
+      await sendAdminEmail({
+        subject: "Admin Officer Passcode Reset Code",
+        text: `Your Grant Officer passcode reset verification code is: ${code}\n\nThis code expires in 10 minutes. If you did not request a passcode reset, you can safely ignore this email.`,
+        required: true
+      });
+
+      return json(200, { ok: true, challengeToken });
+    }
+
+    if (route === "admin/reset-confirm" && method === "POST") {
+      const body = await req.json();
+      const challengeToken = String(body.challengeToken || "").trim();
+      const code = String(body.code || "").trim();
+      const newPasscode = String(body.newPasscode || "").trim();
+
+      const payload = verifyToken(challengeToken, "admin-reset");
+      if (!payload || typeof payload.ref !== "string" || !payload.ref.includes(":")) {
+        return json(401, { error: "Reset code expired or invalid. Please request a new verification code." });
+      }
+
+      const [nonce, expectedHex] = payload.ref.split(":");
+      const actualBuf = crypto.createHmac("sha256", TOKEN_SECRET).update(`${nonce}:${code}`).digest();
+      const expectedBuf = Buffer.from(expectedHex || "", "hex");
+      if (actualBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(actualBuf, expectedBuf)) {
+        return json(401, { error: "Incorrect verification code. Please check your email and try again." });
+      }
+
+      if (!newPasscode || newPasscode.length < 6) {
+        return json(400, { error: "New officer passcode must be at least 6 characters long." });
+      }
+
+      await saveStoredAdminPasscodeHash(newPasscode);
+      return json(200, { ok: true });
+    }
+
+    if (route === "admin/change-passcode" && method === "POST") {
+      if (!(await isAdmin(req))) return json(401, { error: "Unauthorized" });
+      const body = await req.json();
+      const { configured, valid } = await verifyAdminPasscode(body.currentPasscode);
+      if (!configured || !valid) {
+        return json(401, { error: "Current officer passcode is incorrect." });
+      }
+
+      const newPasscode = String(body.newPasscode || "").trim();
+      if (!newPasscode || newPasscode.length < 6) {
+        return json(400, { error: "New officer passcode must be at least 6 characters long." });
+      }
+
+      await saveStoredAdminPasscodeHash(newPasscode);
+      return json(200, { ok: true });
+    }
+
     if (route === "admin/applications" && method === "GET") {
-      if (!isAdmin(req)) return json(401, { error: "Unauthorized" });
+      if (!(await isAdmin(req))) return json(401, { error: "Unauthorized" });
 
       const statusFilter = (url.searchParams.get("status") || "").trim().toLowerCase();
       const qRaw = (url.searchParams.get("q") || "").trim();
@@ -618,7 +769,7 @@ export default async function handler(req) {
     }
 
     if (route.startsWith("admin/applications/") && method === "PATCH") {
-      if (!isAdmin(req)) return json(401, { error: "Unauthorized" });
+      if (!(await isAdmin(req))) return json(401, { error: "Unauthorized" });
       const refId = decodeURIComponent(route.slice("admin/applications/".length));
       const body = await req.json();
       const status = String(body.status || "").trim().toLowerCase();
@@ -643,7 +794,7 @@ export default async function handler(req) {
     }
 
     if (route.startsWith("admin/applications/") && method === "DELETE") {
-      if (!isAdmin(req)) return json(401, { error: "Unauthorized" });
+      if (!(await isAdmin(req))) return json(401, { error: "Unauthorized" });
       const refId = decodeURIComponent(route.slice("admin/applications/".length));
       await sbFetch(`applications?reference_id=eq.${encodeURIComponent(refId)}`, {
         method: "DELETE"
@@ -652,13 +803,13 @@ export default async function handler(req) {
     }
 
     if (route === "admin/applications" && method === "DELETE") {
-      if (!isAdmin(req)) return json(401, { error: "Unauthorized" });
+      if (!(await isAdmin(req))) return json(401, { error: "Unauthorized" });
       await sbFetch("applications?id=gt.0", { method: "DELETE" });
       return json(200, { ok: true });
     }
 
     if (route === "admin/export" && method === "GET") {
-      if (!isAdmin(req)) return json(401, { error: "Unauthorized" });
+      if (!(await isAdmin(req))) return json(401, { error: "Unauthorized" });
       const exportCols =
         "reference_id,username,name,country,email,phone,SSN_Number,ID_Number,age_confirmed,applicant_type,category,amount_requested,statement,why_applying,improve_situation,estimated_amount,received_assistance_before,how_money_used,supporting_details,supporting_doc_name,preferred_contact,photo_name,status,admin_note,submitted_at,reviewed_at";
       const allRows = [];

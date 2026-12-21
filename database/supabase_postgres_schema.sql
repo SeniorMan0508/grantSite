@@ -89,3 +89,12 @@ CREATE TRIGGER trg_force_pending_on_insert
 -- Row Level Security: locked down from direct browser/anon access.
 -- All reads and writes go through Netlify Functions (netlify/functions/api.mjs) using SUPABASE_SERVICE_ROLE_KEY.
 ALTER TABLE public.applications ENABLE ROW LEVEL SECURITY;
+
+-- Key-value store for admin settings (e.g., officer passcode override hash)
+CREATE TABLE IF NOT EXISTS public.admin_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.admin_settings ENABLE ROW LEVEL SECURITY;

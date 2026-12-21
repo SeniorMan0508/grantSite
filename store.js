@@ -205,6 +205,43 @@ const GrantStore = {
     this._setAdminPasscode(trimmed);
   },
 
+  async requestAdminReset() {
+    const data = await this._fetchJson("/api/admin/reset-request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({})
+    });
+    return data.challengeToken;
+  },
+
+  async confirmAdminReset(challengeToken, code, newPasscode) {
+    await this._fetchJson("/api/admin/reset-confirm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        challengeToken,
+        code: String(code || "").trim(),
+        newPasscode: String(newPasscode || "").trim()
+      })
+    });
+  },
+
+  async changeAdminPasscode(currentPasscode, newPasscode) {
+    const trimmedNew = String(newPasscode || "").trim();
+    await this._fetchJson("/api/admin/change-passcode", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Passcode": this._getAdminPasscode()
+      },
+      body: JSON.stringify({
+        currentPasscode: String(currentPasscode || "").trim(),
+        newPasscode: trimmedNew
+      })
+    });
+    this._setAdminPasscode(trimmedNew);
+  },
+
   async getAdminPage({ status = "all", q = "", page = 1, limit = 25 } = {}) {
     const params = new URLSearchParams({
       status,
