@@ -98,3 +98,6 @@ CREATE TABLE IF NOT EXISTS public.admin_settings (
 );
 
 ALTER TABLE public.admin_settings ENABLE ROW LEVEL SECURITY;
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL ON TABLE public.admin_settings TO service_role;
