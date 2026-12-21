@@ -169,9 +169,9 @@ async function saveStoredAdminPasscodeHash(passcode) {
     });
   } catch (err) {
     const msg = String(err?.message || "");
-    if (err?.code === "PGRST205" || err?.code === "42P01" || msg.includes("admin_settings")) {
+    if (err?.code === "PGRST205" || err?.code === "42P01" || msg.includes("Could not find the table")) {
       const setupErr = new Error(
-        "Database table 'admin_settings' is missing in Supabase. Run the admin_settings SQL in Supabase SQL Editor first."
+        `Database table 'admin_settings' is missing or not reloaded in Supabase (${err?.code || err?.status || "error"}: ${msg}). Run the admin_settings SQL + NOTIFY pgrst, 'reload schema'; in Supabase SQL Editor.`
       );
       setupErr.status = 500;
       throw setupErr;
